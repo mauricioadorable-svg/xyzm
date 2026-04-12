@@ -66,20 +66,23 @@ const ProductsPage = () => {
                 >
                   <div className="relative overflow-hidden bg-[#F5EFE6]">
                     <DialogTrigger asChild>
-                      <div className="cursor-pointer">
+                      <div className="cursor-pointer relative">
                         <img
                           src={product.image}
                           alt={product.name}
                           className="product-image w-full aspect-[3/4] object-cover"
                         />
+                        {/* Hover overlay */}
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
                       </div>
                     </DialogTrigger>
                     {product.badge && (
-                      <span className="absolute top-4 left-4 bg-[#C5A059] text-white text-xs px-3 py-1 uppercase tracking-wider">
+                      <span className="absolute top-4 left-4 bg-[#C5A059] text-white text-xs px-3 py-1 uppercase tracking-wider z-10">
                         {product.badge}
                       </span>
                     )}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                    {/* Add to cart button - positioned at bottom */}
+                    <div className="absolute bottom-0 left-0 right-0 flex justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
                       <Button
                         onClick={(e) => {
                           e.stopPropagation();
